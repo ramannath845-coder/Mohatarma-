@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Kunal ❤️ Jyoti</title>
+
+<style>
+
+body{
+background:#ffc0cb;
+text-align:center;
+font-family:sans-serif;
+margin-top:120px;
+overflow:hidden;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#444;
+color:white;
+position:relative;
+}
+
+#scene{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff4d6d;
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.envelope{
+width:320px;
+height:220px;
+background:white;
+position:relative;
+margin-top:20px;
+}
+
+.flap{
+width:0;
+height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-bottom:110px solid #ff4d6d;
+position:absolute;
+top:-110px;
+left:0;
+transform-origin:bottom;
+transition:1s;
+}
+
+.letter{
+position:absolute;
+top:20px;
+left:20px;
+right:20px;
+font-size:14px;
+display:none;
+color:black;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+display:block;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:25px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Hey JYOTI ❤️</h1>
+
+<h2>Will you be my girlfriend?</h2>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+
+<div id="scene">
+
+<h1 id="typing"></h1>
+
+<div class="envelope">
+
+<div class="flap"></div>
+
+<div class="letter">
+
+<p>
+
+Tu bhi na yaarr JYOTI, tu janti h tere bina nhi rha jata  
+fir bhi aise full moon 🌝 ki trh 15 din mai ek baar msg krti h.
+
+Agar aise hi chalta rha to mai shadi se phle hi joru ka gulam ban jaunga 🙉💕
+
+Wrna dusri possibility bhi h mohatarma,  
+kya pta aapke dil mai koi feeling hi na bache 🙄😬
+
+Aise mat kiya kr meri jaan 🩷
+
+Ydi aap aisa kroge to PTM mai saath kaise jayenge.
+
+— Kunal
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let yesBtn=document.getElementById("yes");
+let noBtn=document.getElementById("no");
+
+function moveButton(){
+
+let x=Math.random()*400-200;
+let y=Math.random()*400-200;
+
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+
+yesBtn.style.transform="scale(1.2)";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+yesBtn.onclick=function(){
+
+document.getElementById("scene").style.display="flex";
+
+document.querySelector(".envelope").classList.add("open");
+
+typeEffect();
+
+}
+
+const message="JYOTI this little website is just for you ❤️";
+
+let i=0;
+
+function typeEffect(){
+
+if(i<message.length){
+
+document.getElementById("typing").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(typeEffect,80);
+
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},5000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+<iframe
+width="0"
+height="0"
+src="https://www.youtube.com/embed/1uypbHj8-Mk?autoplay=1&loop=1&playlist=1uypbHj8-Mk"
+frameborder="0"
+allow="autoplay">
+}
+</html>
